@@ -53,6 +53,9 @@ void cleanup(t_rules *rules)
 {
     int i;
 
+    if (!rules || !rules->forks || !rules->philos) // Check for NULL pointers
+        return;
+
     i = 0;
     while (i < rules->nb_philos)
     {
@@ -71,6 +74,7 @@ int main(int argc, char **argv)
 
     if (init_all(argc, argv, &rules))
         return (1);
+
     rules.start_time = get_time();
     i = 0;
     while (i < rules.nb_philos)
@@ -84,8 +88,10 @@ int main(int argc, char **argv)
         }
         i++;
     }
+
     while (i-- > 0) // Join only successfully created threads
         pthread_join(rules.philos[i].thread, NULL);
+
     cleanup(&rules);
     return (0);
 }

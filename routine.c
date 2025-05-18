@@ -16,14 +16,19 @@ void    *philosopher_routine(void *arg)
 {
     t_philosopher *philo;
 
+    if (!arg) // Check for NULL pointer
+        return (NULL);
+
     philo = (t_philosopher *)arg;
     if (philo->id % 2 == 0)
         usleep(1000);
+
     while (!philo->rules->someone_died)
     {
         if (pthread_mutex_lock(philo->left_fork) != 0)
             break;
         print_action(philo, "has taken a fork");
+
         if (pthread_mutex_lock(philo->right_fork) != 0)
         {
             pthread_mutex_unlock(philo->left_fork);
@@ -34,6 +39,7 @@ void    *philosopher_routine(void *arg)
         pthread_mutex_lock(&philo->rules->write_lock);
         philo->last_meal_time = get_time();
         pthread_mutex_unlock(&philo->rules->write_lock);
+
         print_action(philo, "is eating");
         usleep(philo->rules->time_to_eat * 1000);
         philo->meals_eaten++;
