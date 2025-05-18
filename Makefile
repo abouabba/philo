@@ -1,6 +1,6 @@
 NAME    = philo
-CC      = gcc
-CFLAGS  = -Wall -Wextra -Werror
+CC      = cc
+CFLAGS  = -Wall -Wextra -Werror -
 SRCS    = philo.c init.c routine.c utils.c
 OBJS    = $(SRCS:.c=.o)
 
@@ -16,5 +16,3 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
-
-.PHONY: all clean fclean re

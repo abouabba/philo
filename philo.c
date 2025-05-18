@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 05:57:46 by abouabba          #+#    #+#             */
-/*   Updated: 2025/05/17 06:22:04 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/05/18 06:09:59 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void monitor_philosophers(t_rules *rules)
         while (i < rules->nb_philos)
         {
             pthread_mutex_lock(&rules->write_lock);
-            if (get_time() - rules->philos[i].last_meal_time > rules->time_to_die)
+            if (!rules->someone_died && get_time() - rules->philos[i].last_meal_time > rules->time_to_die)
             {
                 rules->someone_died = 1;
                 printf("%lld %d died\n", get_time() - rules->start_time, rules->philos[i].id);
@@ -88,7 +88,7 @@ int main(int argc, char **argv)
         }
         i++;
     }
-
+    monitor_philosophers(&rules);
     while (i-- > 0) // Join only successfully created threads
         pthread_join(rules.philos[i].thread, NULL);
 
