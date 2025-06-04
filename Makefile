@@ -1,7 +1,8 @@
 NAME    = philo
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -
-SRCS    = philo.c init.c routine.c utils.c
+CFLAGS  = -Wall -Wextra -Werror  #-fsanitize=thread -g
+
+SRCS    = philo.c init.c routine.c utils.c monitor.c
 OBJS    = $(SRCS:.c=.o)
 
 all: $(NAME)
