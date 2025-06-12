@@ -1,16 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   utils_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/17 04:12:54 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/02 18:07:14 by abouabba         ###   ########.fr       */
+/*   Created: 2025/06/12 05:32:32 by abouabba          #+#    #+#             */
+/*   Updated: 2025/06/12 08:05:32 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "philo_bonus.h"
+
+long long	get_time(void)
+{
+	struct timeval	tv;
+	long long		ms;
+
+	gettimeofday(&tv, NULL);
+	ms = tv.tv_sec * 1000;
+	ms += tv.tv_usec / 1000;
+	return (ms);
+}
 
 int	ft_isdigit(int c)
 {
