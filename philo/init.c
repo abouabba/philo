@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 04:02:21 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/11 01:16:37 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/15 10:10:53 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,10 @@ int	init_mutexes(t_rules *rules)
 		i++;
 	}
 	if (pthread_mutex_init(&rules->write_lock, NULL) != 0)
+		return (1);
+	if (pthread_mutex_init(&rules->died_lock, NULL) != 0)
+		return (1);
+	if (pthread_mutex_init(&rules->philos->meal_lock, NULL) != 0)
 		return (1);
 	return (0);
 }

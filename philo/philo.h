@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 17:41:52 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/11 03:20:30 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/15 10:24:43 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ typedef struct s_philosopher {
 	pthread_t			thread;
 	pthread_mutex_t		*left_fork;
 	pthread_mutex_t		*right_fork;
+	pthread_mutex_t		meal_lock;
 	struct s_rules		*rules;
 }						t_philosopher;
 
@@ -40,7 +41,7 @@ typedef struct s_rules {
 	int					someone_died;
 	pthread_mutex_t		*forks;
 	pthread_mutex_t		write_lock;
-	// pthread_mutex_t		died;
+	pthread_mutex_t		died_lock;
 	t_philosopher		*philos;
 }						t_rules;
 
