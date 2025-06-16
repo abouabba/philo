@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 06:21:32 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/16 04:36:57 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/16 05:05:56 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void    *philosopher_routine(void *arg)
 		if (philo->rules->someone_died)
 		{
 			pthread_mutex_unlock(&philo->rules->died_lock);
-			return (NULL);
+			break ;
 		}
 		pthread_mutex_unlock(&philo->rules->died_lock);
 		if (philo->rules->nb_philos == 1)
