@@ -1,0 +1,15 @@
+TEST 9: KO
+
+    One philosopher should die.
+
+    HINT: The tester looks for the word 'died' in stdout.
+
+    ARGS: 19 210 71 60 2
+
+TEST 5: KO
+
+    One philosopher should die.
+
+    HINT: The tester looks for the word 'died' in stdout.
+
+    ARGS: 3 180 89 89 2

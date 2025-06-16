@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 06:21:32 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/15 12:06:31 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/16 04:36:57 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void    *philosopher_routine(void *arg)
 			pthread_mutex_lock(philo->left_fork);
 			print_action(philo, "has taken a fork");
 		}
-		else 
+		else
 		{
 			pthread_mutex_lock(philo->left_fork);
 			print_action(philo, "has taken a fork");

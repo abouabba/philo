@@ -137,4 +137,3 @@ TEST 9: KO
     No philosopher should die.
 
     ARGS: 19 210 69 139 10
-
