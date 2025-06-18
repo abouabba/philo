@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/12 07:46:23 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/17 18:50:08 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,10 @@ void	kill_all_philos(t_rules *rules)
 
 int main(int argc, char **argv)
 {
-    t_rules	rules;
-    int		i;
+    t_rules rules;
+    int     i;
+	pid_t   dead_pid;
 	int status = 0;
-	pid_t dead_pid = waitpid(-1, &status, 0);
-	(void)dead_pid;
 
     if (init_all(argc, argv, &rules) != 0)
         return (1);
@@ -51,7 +50,7 @@ int main(int argc, char **argv)
         i++;
     }
 
-    // dead_pid = waitpid(-1, &status, 0);
+    dead_pid = waitpid(-1, &status, 0);
     if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
     {
         kill_all_philos(&rules);
@@ -63,9 +62,6 @@ int main(int argc, char **argv)
         waitpid(rules.pids[i], NULL, 0);
         i++;
     }
-
     cleanup(&rules);
     return (0);
 }
-
-

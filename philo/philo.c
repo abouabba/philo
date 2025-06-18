@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 05:57:46 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/15 10:54:28 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/18 11:48:19 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,18 +25,14 @@ long long	get_time(void)
 
 void	print_action(t_philosopher *philo, char *action)
 {
-	pthread_mutex_lock(&philo->rules->write_lock);
-	pthread_mutex_lock(&philo->rules->died_lock);
-	if (philo->rules->someone_died)
+	
+	if (!has_someone_died(philo->rules))
 	{
-		pthread_mutex_unlock(&philo->rules->write_lock);
-		pthread_mutex_unlock(&philo->rules->died_lock);
-		return ;
-	}
-	pthread_mutex_unlock(&philo->rules->died_lock);
+		pthread_mutex_lock(&philo->rules->write_lock);
 		printf("%lld %d %s\n", get_time() - philo->rules->start_time, \
 philo->id, action);
-	pthread_mutex_unlock(&philo->rules->write_lock);
+		pthread_mutex_unlock(&philo->rules->write_lock);
+	}
 }
 
 void	cleanup(t_rules *rules)

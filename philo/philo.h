@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 17:41:52 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/15 10:24:43 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/18 09:45:52 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <pthread.h>
 # include <sys/time.h>
 # include <stdio.h>
+# include <stdbool.h>
 
 
 typedef struct s_philosopher {
@@ -59,5 +60,6 @@ void		*philosopher_routine(void *arg);
 void		monitor_philosophers(t_rules *rules);
 int			all_philos_ate_enough(t_rules *rules);
 void		cleanup(t_rules *rules);
+int			has_someone_died(t_rules *rules);
 
 #endif
