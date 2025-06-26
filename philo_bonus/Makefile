@@ -1,6 +1,6 @@
 NAME = philo_bonus
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -pthread
+CFLAGS = -Wall -Wextra -Werror 
 SRC =	main_bonus.c philo_rotine_bonus.c utils_bonus.c \
 		init_bonus.c cleanup_bonus.c
 
