@@ -1,20 +1,23 @@
-NAME = philo_bonus
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -g3 -fsanitize=thread
-SRC =	main_bonus.c philo_rotine_bonus.c utils_bonus.c \
-		init_bonus.c cleanup_bonus.c
+CC		=	cc
+CFLAGS	=	-Wall -Wextra -Werror 
+NAME	=	philo
+SRC		=	cleanup_bonus.c init_bonus.c main_bonus.c \
+			philo_rotine_bonus.c utils_bonus.c
+OBJ		=	$(SRC:.c=.o)
+HEADER	=	philo_bonus.h
 
-OBJ = $(SRC:.c=.o)
+all :$(NAME)
 
-all: $(NAME)
+$(NAME) : $(OBJ)
+	$(CC) $(CFLAGS)  $(OBJ) -o $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+%.o:%.c  $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
 
-fclean: clean
+fclean :clean   
 	rm -f $(NAME)
 
-re: fclean all
+re : fclean all

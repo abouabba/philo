@@ -1,19 +1,22 @@
-NAME    = philo
-CC      = cc
-CFLAGS  = -Wall -Wextra -Werror  #-fsanitize=thread -g3
+CC		=	cc
+CFLAGS	=	-Wall -Wextra -Werror 
+NAME	=	philo
+SRC		=	init.c monitor.c philo.c routine.c utils.c
+OBJ		=	$(SRC:.c=.o)
+HEADER	=	philo.h
 
-SRCS    = philo.c init.c routine.c utils.c monitor.c
-OBJS    = $(SRCS:.c=.o)
+all :$(NAME)
 
-all: $(NAME)
+$(NAME) : $(OBJ)
+	$(CC) $(CFLAGS)  $(OBJ) -o $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJS)
+%.o:%.c  $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJ)
 
-fclean: clean
+fclean :clean   
 	rm -f $(NAME)
 
-re: fclean all
+re : fclean all

@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/27 05:23:27 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/27 22:37:08 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,11 @@ void    eat(t_philosopher *philo)
 	
 	sem_wait(philo->rules->meal_check);
 	philo->last_meal_time = get_time();
-	print_action(philo, "is eating");
+	philo->meals_eaten++;
 	sem_post(philo->rules->meal_check);
+	print_action(philo, "is eating");
 
 	smart_sleep(philo->rules->time_to_eat, philo->rules);
-	philo->meals_eaten++;
 
 	sem_post(philo->rules->forks);
 	sem_post(philo->rules->forks);
@@ -56,12 +56,17 @@ void    *monitor(void *arg)
 	while (1)
 	{
 		sem_wait(philo->rules->meal_check);
+		if (philo->rules->nb_meals != -1 && philo->meals_eaten >= philo->rules->nb_meals)
+		{
+			sem_post(philo->rules->meal_check);
+			exit (0);
+		}
 		if (get_time() - philo->last_meal_time >= philo->rules->time_to_die)
 		{
-			print_action(philo, "died");
-			sem_post(philo->rules->print);
+			sem_wait(philo->rules->print);
+			printf ("%lld %d died\n", get_time() - philo->rules->start_time, philo->id);
 			sem_post(philo->rules->meal_check);
-			exit (1);
+			exit(1);
 		}
 		sem_post(philo->rules->meal_check);
 		usleep(1000);
@@ -79,14 +84,19 @@ void	philosopher_routine(t_philosopher *philo)
 		printf("Error: creating monitor thread\n");
 		exit (1);
 	}
-	pthread_detach(monitor_thread);
 	while (1)
 	{
+		sem_wait(philo->rules->meal_check);
+		if (philo->rules->died == 1)
+		{
+			sem_post(philo->rules->meal_check);
+			exit (1);
+		}
+		sem_post(philo->rules->meal_check);
 		eat(philo);
-		if (philo->rules->nb_meals != -1 && philo->meals_eaten >= philo->rules->nb_meals)
-			exit (0);
 		print_action(philo, "is sleeping");
 		smart_sleep(philo->rules->time_to_sleep, philo->rules);
 		print_action(philo, "is thinking");
 	}
+	pthread_detach(monitor_thread);
 }

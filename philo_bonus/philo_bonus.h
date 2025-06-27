@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:00:07 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/12 08:05:49 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/27 23:23:23 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ typedef struct s_rules {
 	sem_t			*print;
 	sem_t			*meal_check;
 	pid_t			*pids;
+	int				died;
 	t_philosopher	*philos;
 } t_rules;
 
