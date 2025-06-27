@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 17:41:52 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/18 09:45:52 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/27 06:11:20 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@
 # include <sys/time.h>
 # include <stdio.h>
 # include <stdbool.h>
-
 
 typedef struct s_philosopher {
 	int					id;

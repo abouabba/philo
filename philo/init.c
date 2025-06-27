@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 04:02:21 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/17 19:32:27 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/26 17:34:20 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,8 @@ int	parse_args(int ac, char **av, t_rules *rules)
 	else
 		rules->nb_meals = -1;
 	if (rules->nb_philos <= 0 || rules->time_to_die <= 0
-		|| rules->time_to_eat <= 0 || rules->time_to_sleep <= 0)
+		|| rules->time_to_eat <= 0 || rules->time_to_sleep <= 0
+		|| rules->nb_meals == 0)
 		return (1);
 	rules->someone_died = 0;
 	return (0);

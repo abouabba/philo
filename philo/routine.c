@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 06:21:32 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/26 15:23:06 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/27 06:10:23 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,20 +32,10 @@ void	smart_sleep(long long duration, t_rules *rules)
 
 void	take_a_fork(t_philosopher *philo)
 {
-	// if (philo->id % 2 == 0)
-	// {
-		pthread_mutex_lock(philo->right_fork);
-		print_action(philo, "has taken a fork");
-		pthread_mutex_lock(philo->left_fork);
-		print_action(philo, "has taken a fork");
-	// }
-	// else
-	// {
-		// pthread_mutex_lock(philo->left_fork);
-		// print_action(philo, "has taken a fork");
-		// pthread_mutex_lock(philo->right_fork);
-		// print_action(philo, "has taken a fork");
-	// }
+	pthread_mutex_lock(philo->right_fork);
+	print_action(philo, "has taken a fork");
+	pthread_mutex_lock(philo->left_fork);
+	print_action(philo, "has taken a fork");
 }
 
 void	is_eating(t_philosopher *philo)
@@ -66,7 +56,7 @@ void	is_sleeping(t_philosopher *philo)
 	smart_sleep(philo->rules->time_to_sleep, philo->rules);
 }
 
-void    *philosopher_routine(void *arg)
+void	*philosopher_routine(void *arg)
 {
 	t_philosopher	*philo;
 

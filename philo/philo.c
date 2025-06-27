@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 05:57:46 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/18 11:48:19 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/27 06:11:08 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ long long	get_time(void)
 
 void	print_action(t_philosopher *philo, char *action)
 {
-	
 	if (!has_someone_died(philo->rules))
 	{
 		pthread_mutex_lock(&philo->rules->write_lock);
@@ -66,7 +65,8 @@ int	main(int argc, char **argv)
 	while (i < rules.nb_philos)
 	{
 		rules.philos[i].last_meal_time = rules.start_time;
-		if (pthread_create(&rules.philos[i].thread, NULL, philosopher_routine, &rules.philos[i]) != 0)
+		if (pthread_create(&rules.philos[i].thread, NULL, \
+philosopher_routine, &rules.philos[i]) != 0)
 		{
 			printf("Error: Failed to create thread for philosopher %d\n", i + 1);
 			rules.someone_died = 1;

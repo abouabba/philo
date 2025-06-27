@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/12 07:54:25 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/27 05:23:27 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,11 @@ void    *monitor(void *arg)
 	while (1)
 	{
 		sem_wait(philo->rules->meal_check);
-		if (get_time() - philo->last_meal_time > philo->rules->time_to_die)
+		if (get_time() - philo->last_meal_time >= philo->rules->time_to_die)
 		{
 			print_action(philo, "died");
+			sem_post(philo->rules->print);
+			sem_post(philo->rules->meal_check);
 			exit (1);
 		}
 		sem_post(philo->rules->meal_check);
