@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/27 23:23:39 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/28 14:56:42 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,14 @@ int main(int argc, char **argv)
 	t_rules rules;
 	int     i;
 	int status;
+	int	exited_philos;
 
 	status = 0;
-	i = 0;
+	exited_philos = 0;
 	if (init_all(argc, argv, &rules) != 0)
-		return (1);
+	return (1);
 	rules.start_time = get_time();
+	i = 0;
 	while (i < rules.nb_philos)
 	{
 		rules.pids[i] = fork();
@@ -47,9 +49,20 @@ int main(int argc, char **argv)
 		}
 		i++;
 	}
-	waitpid(-1, &status, 0);
-	if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
-		kill_all_philos(&rules);
+	while (exited_philos < rules.nb_philos)
+	{
+		waitpid(-1, &status, 0);
+		if (WIFEXITED(status))
+		{
+			if (WEXITSTATUS(status) == 1)
+			{
+				kill_all_philos(&rules);
+				break ;
+			}
+			else if (WEXITSTATUS(status) == 0)
+				exited_philos++;
+		}
+	}
 	i = 0;
 	while (i < rules.nb_philos)
 	{

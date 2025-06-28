@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/27 22:37:08 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/28 15:09:16 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ void    eat(t_philosopher *philo)
 	print_action(philo, "has taken a fork");
 	sem_wait(philo->rules->forks);
 	print_action(philo, "has taken a fork");
-	
 	sem_wait(philo->rules->meal_check);
 	philo->last_meal_time = get_time();
 	philo->meals_eaten++;
@@ -84,19 +83,14 @@ void	philosopher_routine(t_philosopher *philo)
 		printf("Error: creating monitor thread\n");
 		exit (1);
 	}
+	pthread_detach(monitor_thread);
+	if (philo->id % 2 == 0)
+		usleep(300);
 	while (1)
 	{
-		sem_wait(philo->rules->meal_check);
-		if (philo->rules->died == 1)
-		{
-			sem_post(philo->rules->meal_check);
-			exit (1);
-		}
-		sem_post(philo->rules->meal_check);
 		eat(philo);
 		print_action(philo, "is sleeping");
 		smart_sleep(philo->rules->time_to_sleep, philo->rules);
 		print_action(philo, "is thinking");
 	}
-	pthread_detach(monitor_thread);
 }
