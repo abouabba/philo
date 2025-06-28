@@ -11,7 +11,7 @@ all :$(NAME)
 $(NAME) : $(OBJ)
 	$(CC) $(CFLAGS)  $(OBJ) -o $(NAME)
 
-%.o:%.c  $(HEADER)
+%.o: %.c $(HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

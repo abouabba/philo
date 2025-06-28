@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 07:07:03 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/12 07:16:58 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/28 21:16:38 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,10 @@ void    cleanup(t_rules *rules)
 		sem_close(rules->print);
 	if (rules->meal_check)
 		sem_close(rules->meal_check);
+	if (rules->nb_meals != -1)
+		sem_close(rules->meals_sem);
 	sem_unlink("/forks");
 	sem_unlink("/print");
 	sem_unlink("/meal_check");
+	sem_unlink("/meals_sem");
 }

@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 06:21:32 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/27 06:10:23 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/28 19:48:22 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,10 @@ void	*philosopher_routine(void *arg)
 		usleep(philo->rules->time_to_eat);
 	if (philo->rules->nb_philos == 1)
 	{
+		pthread_mutex_lock(philo->right_fork);
 		print_action(philo, "has taken a fork");
 		smart_sleep(philo->rules->time_to_die + 1, philo->rules);
+		pthread_mutex_unlock(philo->right_fork);
 		return (NULL);
 	}
 	while (!has_someone_died(philo->rules))

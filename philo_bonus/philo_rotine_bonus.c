@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/28 15:09:16 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/28 21:23:18 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,8 +85,8 @@ void	philosopher_routine(t_philosopher *philo)
 	}
 	pthread_detach(monitor_thread);
 	if (philo->id % 2 == 0)
-		usleep(300);
-	while (1)
+		usleep(1000);
+	while (philo->rules->nb_meals != -1 || philo->meals_eaten < philo->rules->nb_meals)
 	{
 		eat(philo);
 		print_action(philo, "is sleeping");

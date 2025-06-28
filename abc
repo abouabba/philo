@@ -100,7 +100,7 @@ TEST 3: KO
 
     No philosopher should die.
 
-    ARGS: 8 180 85 85 10
+    ARGS: 8 180 85 85 10---------
 
 TEST 4: KO
 
