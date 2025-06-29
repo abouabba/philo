@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:00:07 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 04:02:35 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 05:20:33 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,12 @@ typedef struct s_rules {
 	int				time_to_eat;
 	int				time_to_sleep;
 	int				nb_meals;
+	int				semone_died;
 	long long		start_time;
 	sem_t			*forks;
 	sem_t			*print;
 	sem_t			*meal_check;
+	sem_t			*died_check;
 	pid_t			*pids;
 	t_philosopher	*philos;
 }					t_rules;

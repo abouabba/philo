@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 04:07:59 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 05:23:09 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,18 @@ void	smart_sleep(long long time, t_rules *rules)
 {
 	long long	start;
 
-	(void)rules;
 	start = get_time();
-	while (get_time() - start < time)
-		usleep(500);
+	while (get_time() - start <= time)
+	{
+		sem_wait(rules->died_check);
+		if (rules->semone_died)
+		{
+			sem_post(rules->died_check);
+			break ;
+		}
+		sem_post(rules->died_check);
+		usleep(200);
+	}
 }
 
 void	print_action(t_philosopher *philo, char *msg)

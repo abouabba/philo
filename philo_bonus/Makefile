@@ -1,5 +1,5 @@
 CC		=	cc
-CFLAGS	=	-Wall -Wextra -Werror -g3 -fsanitize=thread
+CFLAGS	=	-Wall -Wextra -Werror #-g3 -fsanitize=thread
 NAME	=	philo_bonus
 SRC		=	cleanup_bonus.c init_bonus.c main_bonus.c \
 			philo_rotine_bonus.c utils_bonus.c

@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 04:51:41 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 05:42:24 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,18 +43,6 @@ int	start_simulation(t_rules *rules)
 	}
 	return (0);
 }
-
-// void	wait_remaining_processes(t_rules *rules)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	while (i < rules->nb_philos)
-// 	{
-// 		waitpid(rules->pids[i], NULL, 0);
-// 		i++;
-// 	}
-// }
 
 void	wait_for_termination(t_rules *rules)
 {
