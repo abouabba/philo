@@ -6,11 +6,35 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 04:03:14 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/27 23:19:14 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 02:52:20 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+int	destroy_inited(t_rules *rules)
+{
+	int	i;
+
+	if (pthread_mutex_init(&rules->died_lock, NULL) != 0)
+	{
+		pthread_mutex_destroy(&rules->write_lock);
+		i = 0;
+		while (i < rules->nb_philos)
+			pthread_mutex_destroy(&rules->forks[i++]);
+		return (1);
+	}
+	if (pthread_mutex_init(&rules->philos->meal_lock, NULL) != 0)
+	{
+		pthread_mutex_destroy(&rules->died_lock);
+		pthread_mutex_destroy(&rules->write_lock);
+		i = 0;
+		while (i < rules->nb_philos)
+			pthread_mutex_destroy(&rules->forks[i++]);
+		return (1);
+	}
+	return (0);
+}
 
 int	all_philos_ate_enough(t_rules *rules)
 {

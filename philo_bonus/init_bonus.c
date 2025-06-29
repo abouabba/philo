@@ -6,13 +6,13 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 04:54:42 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/28 20:57:17 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 04:06:46 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo_bonus.h"
 
-int parse_args(int ac, char **av, t_rules *rules)
+int	parse_args(int ac, char **av, t_rules *rules)
 {
 	if (ac != 5 && ac != 6)
 		return (1);
@@ -24,8 +24,8 @@ int parse_args(int ac, char **av, t_rules *rules)
 		rules->nb_meals = ft_atoi(av[5]);
 	else
 		rules->nb_meals = -1;
-	if (rules->nb_philos <= 0 || rules->time_to_die <= 0 ||
-		rules->time_to_eat <= 0 || rules->time_to_sleep <= 0
+	if (rules->nb_philos <= 0 || rules->time_to_die <= 0 || \
+rules->time_to_eat <= 0 || rules->time_to_sleep <= 0
 		|| rules->nb_meals == 0)
 		return (1);
 	return (0);
@@ -36,17 +36,11 @@ int	init_semaphores(t_rules *rules)
 	sem_unlink("/forks");
 	sem_unlink("/print");
 	sem_unlink("/meal_check");
-	sem_unlink("/meals_sem");
-	
 	rules->forks = sem_open("/forks", O_CREAT, 0644, rules->nb_philos);
 	rules->print = sem_open("/print", O_CREAT, 0644, 1);
 	rules->meal_check = sem_open("/meal_check", O_CREAT, 0644, 1);
-	rules->meals_sem = sem_open("/meals_sem", O_CREAT, 0644, 1);
-
-	if (rules->forks == SEM_FAILED ||
-		rules->print == SEM_FAILED ||
-		rules->meal_check == SEM_FAILED ||
-		rules->meals_sem == SEM_FAILED)
+	if (rules->forks == SEM_FAILED || rules->print == SEM_FAILED || \
+rules->meal_check == SEM_FAILED)
 		return (1);
 	return (0);
 }
@@ -68,7 +62,7 @@ void	init_philosophers(t_rules *rules)
 
 int	init_all(int ac, char **av, t_rules *rules)
 {
-	if(parse_args(ac, av, rules))
+	if (parse_args(ac, av, rules))
 	{
 		printf("Error: Invalid arguments\n");
 		return (1);

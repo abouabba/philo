@@ -6,15 +6,28 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 07:07:03 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/28 21:16:38 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 04:02:46 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo_bonus.h"
 
-void    cleanup(t_rules *rules)
+void	cleanup_2(t_rules *rules)
 {
-	int i;
+	if (rules->forks)
+		sem_close(rules->forks);
+	if (rules->print)
+		sem_close(rules->print);
+	if (rules->meal_check)
+		sem_close(rules->meal_check);
+	sem_unlink("/forks");
+	sem_unlink("/print");
+	sem_unlink("/meal_check");
+}
+
+void	cleanup(t_rules *rules)
+{
+	int	i;
 
 	if (!rules)
 		return ;
@@ -30,16 +43,5 @@ void    cleanup(t_rules *rules)
 		}
 		free(rules->pids);
 	}
-	if (rules->forks)
-		sem_close(rules->forks);
-	if (rules->print)
-		sem_close(rules->print);
-	if (rules->meal_check)
-		sem_close(rules->meal_check);
-	if (rules->nb_meals != -1)
-		sem_close(rules->meals_sem);
-	sem_unlink("/forks");
-	sem_unlink("/print");
-	sem_unlink("/meal_check");
-	sem_unlink("/meals_sem");
+	cleanup_2(rules);
 }

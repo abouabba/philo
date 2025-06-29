@@ -6,30 +6,31 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/28 21:23:18 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 04:07:59 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo_bonus.h"
 
-void    smart_sleep(long long time, t_rules *rules)
+void	smart_sleep(long long time, t_rules *rules)
 {
-	(void)rules;
-	long long   start;
+	long long	start;
 
+	(void)rules;
 	start = get_time();
 	while (get_time() - start < time)
 		usleep(500);
 }
 
-void    print_action(t_philosopher *philo, char *msg)
+void	print_action(t_philosopher *philo, char *msg)
 {
 	sem_wait(philo->rules->print);
-	printf("%lld %d %s\n", get_time() - philo->rules->start_time, philo->id, msg);
+	printf("%lld %d %s\n", get_time() - philo->rules->start_time, \
+philo->id, msg);
 	sem_post(philo->rules->print);
 }
 
-void    eat(t_philosopher *philo)
+void	eat(t_philosopher *philo)
 {
 	sem_wait(philo->rules->forks);
 	print_action(philo, "has taken a fork");
@@ -40,22 +41,21 @@ void    eat(t_philosopher *philo)
 	philo->meals_eaten++;
 	sem_post(philo->rules->meal_check);
 	print_action(philo, "is eating");
-
 	smart_sleep(philo->rules->time_to_eat, philo->rules);
-
 	sem_post(philo->rules->forks);
 	sem_post(philo->rules->forks);
 }
 
-void    *monitor(void *arg)
+void	*monitor(void *arg)
 {
-	t_philosopher *philo;
+	t_philosopher	*philo;
 
 	philo = (t_philosopher *)arg;
 	while (1)
 	{
 		sem_wait(philo->rules->meal_check);
-		if (philo->rules->nb_meals != -1 && philo->meals_eaten >= philo->rules->nb_meals)
+		if (philo->rules->nb_meals != -1 && philo->meals_eaten >= \
+philo->rules->nb_meals)
 		{
 			sem_post(philo->rules->meal_check);
 			exit (0);
@@ -63,7 +63,8 @@ void    *monitor(void *arg)
 		if (get_time() - philo->last_meal_time >= philo->rules->time_to_die)
 		{
 			sem_wait(philo->rules->print);
-			printf ("%lld %d died\n", get_time() - philo->rules->start_time, philo->id);
+			printf ("%lld %d died\n", get_time() - philo->rules->start_time, \
+philo->id);
 			sem_post(philo->rules->meal_check);
 			exit(1);
 		}
@@ -86,7 +87,7 @@ void	philosopher_routine(t_philosopher *philo)
 	pthread_detach(monitor_thread);
 	if (philo->id % 2 == 0)
 		usleep(1000);
-	while (philo->rules->nb_meals != -1 || philo->meals_eaten < philo->rules->nb_meals)
+	while (1)
 	{
 		eat(philo);
 		print_action(philo, "is sleeping");

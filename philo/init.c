@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 04:02:21 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/27 22:59:45 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 02:51:42 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,21 @@ int	init_mutexes(t_rules *rules)
 	while (i < rules->nb_philos)
 	{
 		if (pthread_mutex_init(&rules->forks[i], NULL) != 0)
+		{
+			while (--i >= 0)
+				pthread_mutex_destroy(&rules->forks[i]);
 			return (1);
+		}
 		i++;
 	}
 	if (pthread_mutex_init(&rules->write_lock, NULL) != 0)
+	{
+		i = 0;
+		while (i < rules->nb_philos)
+			pthread_mutex_destroy(&rules->forks[i++]);
 		return (1);
-	if (pthread_mutex_init(&rules->died_lock, NULL) != 0)
-		return (1);
-	if (pthread_mutex_init(&rules->philos->meal_lock, NULL) != 0)
+	}
+	if (destroy_inited(rules))
 		return (1);
 	return (0);
 }
