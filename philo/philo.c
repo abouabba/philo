@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 05:57:46 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/30 18:19:16 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 19:32:52 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int	main(int argc, char **argv)
 	{
 		rules.philos[i].last_meal_time = rules.s_tm;
 		if (pthread_create(&rules.philos[i].thread, NULL, \
-				philosopher_routine, &rules.philos[i]) != 0)
+philosopher_routine, &rules.philos[i]) != 0)
 		{
 			printf("Error: Failed to create thread for philosopher %d\n", i + 1);
 			rules.someone_died = 1;

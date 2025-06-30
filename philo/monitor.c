@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 04:03:14 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/30 18:19:16 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 20:41:58 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	monitor_2(t_rules *rules)
 		pthread_mutex_lock(&rules->philos[i].meal_lock);
 		meal_diff = g_time() - rules->philos[i].last_meal_time;
 		pthread_mutex_unlock(&rules->philos[i].meal_lock);
-		if (meal_diff >= rules->time_to_die && !has_someone_died(rules))
+		if (meal_diff >= rules->time_to_die)
 		{
 			pthread_mutex_lock(&rules->died_lock);
 			rules->someone_died = 1;
