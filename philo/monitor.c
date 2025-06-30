@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 04:03:14 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 02:52:20 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:19:16 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,13 @@ int	all_philos_ate_enough(t_rules *rules)
 {
 	int	i;
 
-	if (rules->nb_meals == -1)
+	if (rules->nb_mls == -1)
 		return (0);
 	i = 0;
 	while (i < rules->nb_philos)
 	{
 		pthread_mutex_lock(&rules->philos[i].meal_lock);
-		if (rules->philos[i].meals_eaten < rules->nb_meals)
+		if (rules->philos[i].ml_eat < rules->nb_mls)
 			return (pthread_mutex_unlock(&rules->philos[i].meal_lock), 0);
 		pthread_mutex_unlock(&rules->philos[i].meal_lock);
 		i++;
@@ -73,7 +73,7 @@ int	monitor_2(t_rules *rules)
 	while (i < rules->nb_philos && !has_someone_died(rules))
 	{
 		pthread_mutex_lock(&rules->philos[i].meal_lock);
-		meal_diff = get_time() - rules->philos[i].last_meal_time;
+		meal_diff = g_time() - rules->philos[i].last_meal_time;
 		pthread_mutex_unlock(&rules->philos[i].meal_lock);
 		if (meal_diff >= rules->time_to_die && !has_someone_died(rules))
 		{
@@ -81,7 +81,7 @@ int	monitor_2(t_rules *rules)
 			rules->someone_died = 1;
 			pthread_mutex_unlock(&rules->died_lock);
 			pthread_mutex_lock(&rules->write_lock);
-			printf("%lld %d died\n", get_time() - rules->start_time \
+			printf("%lld %d died\n", g_time() - rules->s_tm \
 , rules->philos[i].id);
 			pthread_mutex_unlock(&rules->write_lock);
 			return (1);

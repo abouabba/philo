@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 06:21:32 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/28 19:48:22 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:17:03 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	smart_sleep(long long duration, t_rules *rules)
 {
 	long long	start;
 
-	start = get_time();
-	while (get_time() - start <= duration)
+	start = g_time();
+	while (g_time() - start <= duration)
 	{
 		pthread_mutex_lock(&rules->died_lock);
 		if (rules->someone_died)
@@ -41,12 +41,12 @@ void	take_a_fork(t_philosopher *philo)
 void	is_eating(t_philosopher *philo)
 {
 	pthread_mutex_lock(&philo->meal_lock);
-	philo->last_meal_time = get_time();
+	philo->last_meal_time = g_time();
 	pthread_mutex_unlock(&philo->meal_lock);
 	print_action(philo, "is eating");
 	smart_sleep(philo->rules->time_to_eat, philo->rules);
 	pthread_mutex_lock(&philo->meal_lock);
-	philo->meals_eaten++;
+	philo->ml_eat++;
 	pthread_mutex_unlock(&philo->meal_lock);
 }
 

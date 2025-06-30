@@ -6,13 +6,13 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 05:57:46 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/28 19:16:00 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:19:16 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-long long	get_time(void)
+long long	g_time(void)
 {
 	struct timeval	tv;
 	long long		ms;
@@ -28,7 +28,7 @@ void	print_action(t_philosopher *philo, char *action)
 	if (!has_someone_died(philo->rules))
 	{
 		pthread_mutex_lock(&philo->rules->write_lock);
-		printf("%lld %d %s\n", get_time() - philo->rules->start_time, \
+		printf("%lld %d %s\n", g_time() - philo->rules->s_tm, \
 philo->id, action);
 		pthread_mutex_unlock(&philo->rules->write_lock);
 	}
@@ -60,11 +60,11 @@ int	main(int argc, char **argv)
 
 	if (init_all(argc, argv, &rules))
 		return (1);
-	rules.start_time = get_time();
+	rules.s_tm = g_time();
 	i = 0;
 	while (i < rules.nb_philos)
 	{
-		rules.philos[i].last_meal_time = rules.start_time;
+		rules.philos[i].last_meal_time = rules.s_tm;
 		if (pthread_create(&rules.philos[i].thread, NULL, \
 				philosopher_routine, &rules.philos[i]) != 0)
 		{

@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:00:07 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 05:20:33 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:19:16 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 
 typedef struct s_philosopher {
 	int					id;
-	int					meals_eaten;
+	int					ml_eat;
 	long long			last_meal_time;
 	pid_t				pid;
 	struct s_rules		*rules;
@@ -36,9 +36,9 @@ typedef struct s_rules {
 	int				time_to_die;
 	int				time_to_eat;
 	int				time_to_sleep;
-	int				nb_meals;
+	int				nb_mls;
 	int				semone_died;
-	long long		start_time;
+	long long		s_tm;
 	sem_t			*forks;
 	sem_t			*print;
 	sem_t			*meal_check;
@@ -48,7 +48,7 @@ typedef struct s_rules {
 }					t_rules;
 
 int			ft_atoi(const char	*str);
-long long	get_time(void);
+long long	g_time(void);
 void		smart_sleep(long long time, t_rules *rules);
 int			init_all(int argc, char **argv, t_rules *rules);
 int			parse_args(int argc, char **argv, t_rules *rules);
@@ -60,5 +60,7 @@ void		eat(t_philosopher *philo);
 void		print_action(t_philosopher *philo, char *msg);
 void		*monitor(void *arg);
 void		kill_all_philos(t_rules *rules);
+void		cleanup_child(t_rules *rules);
+int			is_valid_number(char *str);
 
 #endif

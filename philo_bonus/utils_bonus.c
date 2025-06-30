@@ -6,13 +6,13 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:32:32 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/12 08:05:32 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:17:03 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo_bonus.h"
 
-long long	get_time(void)
+long long	g_time(void)
 {
 	struct timeval	tv;
 	long long		ms;

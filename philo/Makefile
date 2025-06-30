@@ -1,5 +1,5 @@
 CC		=	cc
-CFLAGS	=	-Wall -Wextra -Werror 
+CFLAGS	=	-Wall -Wextra -Werror #-g3 -fsanitize=leak
 NAME	=	philo
 SRC		=	init.c monitor.c philo.c routine.c utils.c
 OBJ		=	$(SRC:.c=.o)

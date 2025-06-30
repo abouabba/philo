@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 07:07:03 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 05:21:21 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 17:28:39 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,5 +46,16 @@ void	cleanup(t_rules *rules)
 		}
 		free(rules->pids);
 	}
+	cleanup_2(rules);
+}
+
+void	cleanup_child(t_rules *rules)
+{
+	if (!rules)
+		return ;
+	if (rules->philos)
+		free(rules->philos);
+	if (rules->pids)
+		free(rules->pids);
 	cleanup_2(rules);
 }

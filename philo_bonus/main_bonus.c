@@ -6,11 +6,21 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 23:39:51 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:23:52 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo_bonus.h"
+
+void	smart_sleep(long long time, t_rules *rules)
+{
+	long long	start;
+
+	(void)rules;
+	start = g_time();
+	while (g_time() - start <= time)
+		usleep(200);
+}
 
 void	kill_all_philos(t_rules *rules)
 {
@@ -36,7 +46,7 @@ int	start_simulation(t_rules *rules)
 			return (1);
 		if (rules->pids[i] == 0)
 		{
-			rules->philos[i].last_meal_time = get_time();
+			rules->philos[i].last_meal_time = g_time();
 			philosopher_routine(&rules->philos[i]);
 			exit(1);
 		}
@@ -64,7 +74,7 @@ void	wait_for_termination(t_rules *rules)
 				break ;
 			}
 			else if (WEXITSTATUS(status) == 0)
-			eating++;
+				eating++;
 		}
 		i++;
 		if (eating == rules->nb_philos)
@@ -78,7 +88,7 @@ int	main(int argc, char **argv)
 
 	if (init_all(argc, argv, &rules) != 0)
 		return (1);
-	rules.start_time = get_time();
+	rules.s_tm = g_time();
 	if (start_simulation(&rules) != 0)
 		return (1);
 	wait_for_termination(&rules);

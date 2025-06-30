@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 17:41:52 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 15:21:18 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:19:16 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,10 @@
 # include <pthread.h>
 # include <sys/time.h>
 # include <stdio.h>
-# include <stdbool.h>
 
 typedef struct s_philosopher {
 	int					id;
-	int					meals_eaten;
+	int					ml_eat;
 	long long			last_meal_time;
 	pthread_t			thread;
 	pthread_mutex_t		*left_fork;
@@ -36,8 +35,8 @@ typedef struct s_rules {
 	int					time_to_die;
 	int					time_to_eat;
 	int					time_to_sleep;
-	int					nb_meals;
-	long long			start_time;
+	int					nb_mls;
+	long long			s_tm;
 	int					someone_died;
 	pthread_mutex_t		*forks;
 	pthread_mutex_t		write_lock;
@@ -48,7 +47,7 @@ typedef struct s_rules {
 int			ft_isdigit(int c);
 int			ft_atoi(const char *str);
 int			is_valid_number(char *str);
-long long	get_time(void);
+long long	g_time(void);
 void		print_action(t_philosopher *philo, char *action);
 int			parse_args(int ac, char **av, t_rules *rules);
 int			allocate_resources(t_rules *rules);

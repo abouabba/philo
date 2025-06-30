@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 04:02:21 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 02:51:42 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/30 18:16:11 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	init_philosophers(t_rules *rules)
 	while (i < rules->nb_philos)
 	{
 		rules->philos[i].id = i + 1;
-		rules->philos[i].meals_eaten = 0;
+		rules->philos[i].ml_eat = 0;
 		rules->philos[i].last_meal_time = 0;
 		rules->philos[i].rules = rules;
 		rules->philos[i].left_fork = &rules->forks[i];
@@ -92,12 +92,12 @@ int	parse_args(int ac, char **av, t_rules *rules)
 	rules->time_to_eat = ft_atoi(av[3]);
 	rules->time_to_sleep = ft_atoi(av[4]);
 	if (ac == 6)
-		rules->nb_meals = ft_atoi(av[5]);
+		rules->nb_mls = ft_atoi(av[5]);
 	else
-		rules->nb_meals = -1;
+		rules->nb_mls = -1;
 	if (rules->nb_philos <= 0 || rules->time_to_die <= 0
 		|| rules->time_to_eat <= 0 || rules->time_to_sleep <= 0
-		|| rules->nb_meals == 0)
+		|| rules->nb_mls == 0)
 		return (1);
 	rules->someone_died = 0;
 	return (0);
