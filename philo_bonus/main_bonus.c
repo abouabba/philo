@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 05:42:24 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 23:39:51 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,9 @@ int	start_simulation(t_rules *rules)
 			return (1);
 		if (rules->pids[i] == 0)
 		{
+			rules->philos[i].last_meal_time = get_time();
 			philosopher_routine(&rules->philos[i]);
-			exit(0);
+			exit(1);
 		}
 		i++;
 	}
@@ -47,11 +48,12 @@ int	start_simulation(t_rules *rules)
 void	wait_for_termination(t_rules *rules)
 {
 	int	status;
-	int	exited_philos;
+	int	eating;
+	int	i;
 
-	status = 0;
-	exited_philos = 0;
-	while (exited_philos < rules->nb_philos)
+	eating = 0;
+	i = 0;
+	while (i < rules->nb_philos)
 	{
 		waitpid(-1, &status, 0);
 		if (WIFEXITED(status))
@@ -62,8 +64,11 @@ void	wait_for_termination(t_rules *rules)
 				break ;
 			}
 			else if (WEXITSTATUS(status) == 0)
-				exited_philos++;
+			eating++;
 		}
+		i++;
+		if (eating == rules->nb_philos)
+			exit(0);
 	}
 }
 

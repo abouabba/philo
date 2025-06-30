@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 04:54:42 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 05:21:45 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 23:24:13 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,13 +37,11 @@ int	init_semaphores(t_rules *rules)
 	sem_unlink("/forks");
 	sem_unlink("/print");
 	sem_unlink("/meal_check");
-	sem_unlink("/died_check");
 	rules->forks = sem_open("/forks", O_CREAT, 0644, rules->nb_philos);
 	rules->print = sem_open("/print", O_CREAT, 0644, 1);
 	rules->meal_check = sem_open("/meal_check", O_CREAT, 0644, 1);
-	rules->died_check = sem_open("/died_check", O_CREAT, 0644, 1);
 	if (rules->forks == SEM_FAILED || rules->print == SEM_FAILED || \
-rules->meal_check == SEM_FAILED || rules->print == SEM_FAILED)
+rules->meal_check == SEM_FAILED)
 		return (1);
 	return (0);
 }

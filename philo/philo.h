@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 17:41:52 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/29 05:19:58 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/06/29 15:21:18 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,5 +60,6 @@ void		monitor_philosophers(t_rules *rules);
 int			all_philos_ate_enough(t_rules *rules);
 void		cleanup(t_rules *rules);
 int			has_someone_died(t_rules *rules);
+int			destroy_inited(t_rules *rules);
 
 #endif
