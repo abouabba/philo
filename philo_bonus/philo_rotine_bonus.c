@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/30 18:23:28 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/07/01 00:09:19 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ void	create_thread(t_philosopher *philo)
 void	philosopher_routine(t_philosopher *philo)
 {
 	if (philo->id % 2 == 0)
-		usleep(500);
+		usleep(philo->rules->time_to_eat);
 	create_thread(philo);
 	while (1)
 	{
@@ -107,7 +107,6 @@ void	philosopher_routine(t_philosopher *philo)
 			break ;
 		}
 		sem_post(philo->rules->died_check);
-		sem_wait(philo->rules->died_check);
 		print_action(philo, "is sleeping");
 		smart_sleep(philo->rules->time_to_sleep, philo->rules);
 		print_action(philo, "is thinking");
