@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/06/30 18:23:52 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/07/01 23:26:34 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	start_simulation(t_rules *rules)
 		{
 			rules->philos[i].last_meal_time = g_time();
 			philosopher_routine(&rules->philos[i]);
-			exit(1);
+			exit(0);
 		}
 		i++;
 	}
@@ -61,8 +61,7 @@ void	wait_for_termination(t_rules *rules)
 	int	eating;
 	int	i;
 
-	eating = 0;
-	i = 0;
+	(1) && (eating = 0, i = 0);
 	while (i < rules->nb_philos)
 	{
 		waitpid(-1, &status, 0);
@@ -78,7 +77,10 @@ void	wait_for_termination(t_rules *rules)
 		}
 		i++;
 		if (eating == rules->nb_philos)
+		{
+			cleanup(&rules);
 			exit(0);
+		}
 	}
 }
 
