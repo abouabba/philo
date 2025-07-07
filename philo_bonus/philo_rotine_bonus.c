@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 06:22:51 by abouabba          #+#    #+#             */
-/*   Updated: 2025/07/01 22:39:16 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/07/07 15:16:19 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ void	eat(t_philosopher *philo)
 	}
 	sem_post(philo->rules->died_check);
 	sem_wait(philo->rules->forks);
-	sem_wait(philo->rules->forks);
 	print_action(philo, "has taken a fork");
+	sem_wait(philo->rules->forks);
 	print_action(philo, "has taken a fork");
 	sem_wait(philo->rules->meal_check);
 	philo->ml_eat++;

@@ -6,7 +6,7 @@
 /*   By: abouabba <abouabba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 05:07:20 by abouabba          #+#    #+#             */
-/*   Updated: 2025/07/01 23:26:34 by abouabba         ###   ########.fr       */
+/*   Updated: 2025/07/07 16:26:47 by abouabba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,11 @@ int	start_simulation(t_rules *rules)
 	{
 		rules->pids[i] = fork();
 		if (rules->pids[i] < 0)
+		{
+			while (--i >= 0)
+				kill(rules->pids[i], SIGILL);
 			return (1);
+		}
 		if (rules->pids[i] == 0)
 		{
 			rules->philos[i].last_meal_time = g_time();
@@ -78,7 +82,7 @@ void	wait_for_termination(t_rules *rules)
 		i++;
 		if (eating == rules->nb_philos)
 		{
-			cleanup(&rules);
+			cleanup(rules);
 			exit(0);
 		}
 	}
